@@ -1,0 +1,9 @@
+services:
+  retailmind:
+    build: .
+    ports: ["8501:8501"]
+    env_file: [.env]
+    volumes:
+      - retailmind-runtime:/app/runtime
+volumes:
+  retailmind-runtime:
