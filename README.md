@@ -5,7 +5,66 @@ An AI-assisted retail policy intelligence application built with Python and Stre
 RetailMind AI helps users explore retail policies, retrieve supporting evidence, assess return eligibility, identify conflicting policy rules, and manage cases requiring human review.
 
 **This is a local portfolio project. It is not deployed or hosted on a cloud server.**
+## System Architecture
 
+RetailMind AI uses a modular architecture combining policy retrieval, evidence-based response generation, rule-based decision assessment, and local case management.
+
+```text
+                         USER
+                           |
+                           v
+                  STREAMLIT INTERFACE
+                           |
+                +----------+----------+
+                |                     |
+                v                     v
+           POLICY QUERY          RETURN REQUEST
+                |                     |
+                v                     v
+          RETRIEVAL ENGINE       DECISION ENGINE
+                |                     |
+                v                     v
+          POLICY SEARCH         RETURN ASSESSMENT
+                |
+                v
+          EVIDENCE SELECTION
+                |
+                v
+          RESPONSE ENGINE
+                |
+           +----+----+
+           |         |
+           v         v
+        OFFLINE   OPTIONAL
+        RESPONSE  GEMINI API
+           |         |
+           +----+----+
+                |
+                v
+          FINAL RESPONSE
+                |
+                v
+          HUMAN REVIEW
+                |
+                v
+          SQLITE STORAGE
+                |
+                v
+         METRICS & EVALUATION
+```
+
+### Architecture Components
+
+| Component | Responsibility |
+|---|---|
+| Streamlit Interface | Provides the interactive application interface. |
+| Retrieval Engine | Retrieves relevant policies using BM25 and optional semantic search. |
+| Evidence Selection | Identifies relevant supporting policy passages. |
+| Response Engine | Generates responses through offline processing or optional Gemini integration. |
+| Decision Engine | Evaluates return eligibility using policy rules and user-provided information. |
+| Human Review | Supports cases requiring manual attention. |
+| SQLite Storage | Stores application records locally. |
+| Metrics & Evaluation | Supports benchmarking, testing, and performance evaluation. |
 ## Features
 
 - Retail policy question-answering interface.
